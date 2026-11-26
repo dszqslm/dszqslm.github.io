@@ -1,0 +1,24 @@
+<aside class="site-panel">
+  {% if favs %}
+    <section class="panel-section panel-favorites">
+      <p class="panel-title">Favorite Posts</p>
+      <ul>
+        {% for meta in favs %}
+          <li><a href="/b/{{ meta.id }}/">{{ meta.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if sects %}
+    <nav class="panel-section panel-contents" aria-label="Contents">
+      <p class="panel-title">Contents</p>
+      <ul>
+        {% for title, anchor, depth in sects %}
+          <li style="--section-depth: {{ depth }}">
+            <a href="#{{ anchor | urlencode }}">{{ title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+</aside>

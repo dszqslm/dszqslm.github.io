@@ -1,0 +1,22 @@
+<aside class="site-sidebar">
+  <div>
+    <span class="sidebar-title">Brian Law</span>
+    <img class="sidebar-avatar" src="/s/img/icon-lg.png" width="128" height="128" alt="">
+  </div>
+  <nav class="sidebar-nav">
+    <a href="/" aria-label="Home"{% if pg_tp == 'home' %} class="is-active"{% endif %}>
+      <i class="fa-solid fa-house fa-fw"></i>
+      <span>Home</span>
+    </a>
+    <a href="/b/" aria-label="Blog"{% if pg_tp in ('blog', 'post') %} class="is-active"{% endif %}>
+      <i class="fa-solid fa-pen-nib fa-fw"></i>
+      <span>Blog</span>
+    </a>
+  </nav>
+  <button
+    class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false"
+  >
+    <i class="fa-regular fa-sun" aria-hidden="true"></i>
+    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+  </button>
+</aside>

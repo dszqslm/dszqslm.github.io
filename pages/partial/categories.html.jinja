@@ -1,0 +1,29 @@
+<div class="category-tree" id="category-0">
+  {% for cat in cats recursive %}
+    <details class="category" id="category-{{ cat.id }}" style="--cat-depth: {{ loop.depth0 }}">
+      <summary>
+        <i class="fa-regular fa-folder fa-fw"></i>
+        <i class="fa-regular fa-folder-open fa-fw"></i>
+        <span>{{ cat.name }}</span>
+        <i class="fa-solid fa-chevron-right category-chevron"></i>
+      </summary>
+      <div class="category-content">
+        {% if cat.chds %}
+          {{ loop(cat.chds) }}
+        {% endif %}
+        {% if cat.posts %}
+          <ul class="category-posts">
+            {% for meta in cat.posts %}
+              <li>
+                <a href="/b/{{ meta.id }}/">{{ meta.title }}</a>
+                <time datetime="{{ meta.date.isoformat() }}">
+                  {{ meta.date.strftime('%b %d, %Y') }}
+                </time>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </details>
+  {% endfor %}
+</div>

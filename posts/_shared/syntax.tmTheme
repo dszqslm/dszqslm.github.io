@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+  <key>name</key><string>Blog Syntax</string>
+  <key>settings</key>
+  <array>
+    <dict><key>settings</key><dict><key>foreground</key><string>#ffffff</string></dict></dict>
+    <dict>
+      <key>name</key><string>Comments</string>
+      <key>scope</key><string>comment</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000000</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Keywords, word operators, and built-in constants</string>
+      <key>scope</key>
+      <string>
+        keyword,
+        storage.type,
+        storage.modifier,
+        keyword.operator.word,
+        keyword.operator.logical.python,
+        constant.language
+      </string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000001</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Operators</string>
+      <key>scope</key>
+      <string>
+        keyword.operator,
+        punctuation.math.typst
+      </string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000002</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Strings</string>
+      <key>scope</key><string>string</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000003</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Numbers and booleans</string>
+      <key>scope</key>
+      <string>
+        constant.numeric,
+        constant.language.boolean,
+        constant.language.python,
+        constant.language.c,
+        variable.language
+      </string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000004</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Escapes</string>
+      <key>scope</key><string>constant.character.escape</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000005</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Functions and macros</string>
+      <key>scope</key>
+      <string>
+        entity.name.function,
+        variable.function,
+        support.function,
+        support.macro
+      </string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000006</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Types, built-in functions, modules, and namespaces</string>
+      <key>scope</key>
+      <string>
+        entity.name.type,
+        entity.name.class,
+        support.type,
+        support.class,
+        support.function.builtin,
+        entity.name.module,
+        entity.name.namespace
+      </string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000007</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Labels and references</string>
+      <key>scope</key>
+      <string>
+        entity.name.label,
+        markup.other.reference
+      </string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000008</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Parameters and members</string>
+      <key>scope</key>
+      <string>
+        variable.parameter,
+        variable.other.member,
+        variable.other.readwrite.member,
+        variable.other.property
+      </string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000009</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst headings</string>
+      <key>scope</key><string>markup.heading.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#00000a</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst list markers</string>
+      <key>scope</key><string>punctuation.definition.list.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#00000b</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst interpolated variables</string>
+      <key>scope</key><string>meta.interpolation.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#00000c</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst links</string>
+      <key>scope</key><string>markup.underline.link.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#00000d</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst raw text</string>
+      <key>scope</key><string>markup.raw.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#00000e</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst labels</string>
+      <key>scope</key><string>entity.name.label.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#00000f</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst references</string>
+      <key>scope</key><string>markup.other.reference.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000010</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst math delimiters</string>
+      <key>scope</key><string>punctuation.definition.math.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000011</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst bold markup</string>
+      <key>scope</key><string>markup.bold.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000012</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst italic markup</string>
+      <key>scope</key><string>markup.italic.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000013</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Typst definition-list terms</string>
+      <key>scope</key><string>markup.list.term.typst</string>
+      <key>settings</key>
+      <dict><key>foreground</key><string>#000014</string></dict>
+    </dict>
+  </array>
+</dict>
+</plist>

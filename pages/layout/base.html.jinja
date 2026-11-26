@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="/s/img/icon-sm.png">
+    <script src="/s/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@4/mml-chtml.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/css/all.min.css"
+    >
+    <link rel="stylesheet" href="/s/css/base.css">
+    <link rel="stylesheet" href="/s/css/layout.css">
+    {% block head %}
+    {% endblock %}
+  </head>
+  <body>
+    {% set sects = post.sects if post is defined else [] %}
+    <div class="site-layout{% if favs or sects %} has-panel{% endif %}">
+      {% include 'partial/sidebar.html.jinja' %}
+      <div class="site-content">
+        <main class="site-main">
+          {% block content %}
+          {% endblock %}
+        </main>
+        {% if favs or sects %}
+          {% include 'partial/panel.html.jinja' %}
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

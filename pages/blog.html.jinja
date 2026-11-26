@@ -1,0 +1,15 @@
+{% extends 'layout/base.html.jinja' %}
+
+{% set pg_tp = 'blog' %}
+
+{% block head %}
+  <link rel="stylesheet" href="/s/css/blog.css">
+  <title>Blog</title>
+{% endblock %}
+
+{% block content %}
+  <h2>Categories</h2>
+  {% include 'partial/categories.html.jinja' %}
+  <h2>Archive</h2>
+  {% include 'partial/archive.html.jinja' %}
+{% endblock %}

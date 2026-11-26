@@ -1,0 +1,61 @@
+.post-body {
+  --syntax-gray: light-dark(#9b9fa6, #7f848e);
+  --syntax-purple: light-dark(#9a77cf, #c678dd);
+  --syntax-cyan: #56b6c2;
+  --syntax-green: light-dark(#1da912, #98c379);
+  --syntax-orange: light-dark(#ee9025, #d19a66);
+  --syntax-blue: light-dark(#118dc3, #61afef);
+  --syntax-yellow: light-dark(#eea825, #e5c07b);
+  --syntax-red: light-dark(#e05661, #e06c75);
+}
+
+.post-body code .tok-comment {
+  color: var(--syntax-gray);
+}
+
+.post-body code .tok-keyword {
+  color: var(--syntax-purple);
+}
+
+.post-body code .tok-operator {
+  color: var(--syntax-cyan);
+}
+
+.post-body code .tok-string,
+.post-body code .tok-typst-link,
+.post-body code .tok-typst-raw {
+  color: var(--syntax-green);
+}
+
+.post-body code .tok-constant,
+.post-body code .tok-typst-interpolation {
+  color: var(--syntax-orange);
+}
+
+.post-body code .tok-escape {
+  color: var(--syntax-cyan);
+}
+
+.post-body code .tok-function {
+  color: var(--syntax-blue);
+}
+
+.post-body code .tok-type,
+.post-body code .tok-typst-bold,
+.post-body code .tok-typst-italic,
+.post-body code .tok-typst-list-term {
+  color: var(--syntax-yellow);
+}
+
+.post-body code .tok-reference,
+.post-body code .tok-typst-list-marker,
+.post-body code .tok-typst-label,
+.post-body code .tok-typst-reference,
+.post-body code .tok-typst-math-delimiter {
+  color: var(--syntax-blue);
+}
+
+.post-body code .tok-variable,
+.post-body code .tok-typst-heading {
+  color: var(--syntax-red);
+}

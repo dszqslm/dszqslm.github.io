@@ -1,0 +1,16 @@
+<div class="archive">
+  {% for year, posts in archive %}
+    <time class="archive-year">{{ year }}</time>
+    <ul>
+      {% for meta in posts %}
+        <li>
+          <time datetime="{{ meta.date.isoformat() }}">
+            <span>{{ meta.date.strftime('%b') }}</span>
+            <span class="archive-day">{{ meta.date.strftime('%d') }}</span>
+          </time>
+          <a href="/b/{{ meta.id }}/">{{ meta.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</div>
