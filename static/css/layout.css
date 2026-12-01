@@ -67,8 +67,8 @@
   cursor: pointer;
 }
 
-.theme-toggle[aria-pressed="false"] .fa-moon,
-.theme-toggle[aria-pressed="true"] .fa-sun {
+.theme-toggle[aria-pressed="false"] .fa-sun,
+.theme-toggle[aria-pressed="true"] .fa-moon {
   display: none;
 }
 

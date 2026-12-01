@@ -18,6 +18,7 @@ def build() -> None:
     shutil.copytree(STATIC, SITE / 's')
 
     render('index.html.jinja', SITE / 'index.html')
+    render('404.html.jinja', SITE / '404.html')
 
     arch: dict[int, list[Meta]] = {}
     favs = sorted(

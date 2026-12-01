@@ -19,7 +19,7 @@ We can generate content programmatically. For example,
 
 #let f(n) = calc.pow(1 + 1 / n, n)
 
-$ f(n) = (1 + 1 / n)^n $
+$ f(n) = (1 + frac(1, n))^n $
 $ #range(1, 6).map(n => $f(#n) & = #f(n)$).join(linebreak()) $
 
 is typeset with the following code.
@@ -27,7 +27,7 @@ is typeset with the following code.
 ```typ
 #let f(n) = calc.pow(1 + 1 / n, n)
 
-$ f(n) = (1 + 1 / n)^n $
+$ f(n) = (1 + frac(1, n))^n $
 $ #range(1, 6).map(n => $f(#n) & = #f(n)$).join(linebreak()) $
 ```
 
