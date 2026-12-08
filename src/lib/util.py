@@ -1,4 +1,5 @@
 import pathlib
+import subprocess
 
 import jinja2
 import json
@@ -36,6 +37,18 @@ def init() -> None:
     for cat in Category.all:
         cat.chds.sort(key=lambda chd: chd.name.casefold())
 
-def render(pth: str, dst: pathlib.Path, **kwargs) -> None:
+def render_html(pth: str, dst: pathlib.Path, **kwargs) -> None:
 
     env.get_template(pth).stream(**kwargs).dump(str(dst), encoding='utf-8')
+
+def render_pdf(meta: Meta, dst: pathlib.Path) -> None:
+
+    entry = POSTS / '_shared' / 'post.typ'
+
+    subprocess.run(
+        [
+            'typst', 'compile', '--root', str(POSTS), '--font-path', str(STATIC / 'font'),
+            '--format', 'pdf', '--input', 'format=pdf', '--input', f'post=/{meta.id}/index.typ',
+            '--input', f'title={meta.title}', str(entry), str(dst)
+        ], check=True
+    )

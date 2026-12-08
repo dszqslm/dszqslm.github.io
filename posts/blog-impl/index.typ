@@ -39,13 +39,14 @@ Additionally, I prefer Typst's typesetting syntax to LaTeX's, as shown in the ab
 *Incremental Compilation*
 
 Typst supports incremental compilation natively, which can speed up the preview process.
-This blog doesn't take advantage of that yet, and recompiles posts from scratch for each build.
+This blog doesn't take advantage of that yet and recompiles posts from scratch for each build.
 
 *PDF Export*
 
-The default target of Typst is PDF documents,
-so it is quite feasible to generate both HTML and PDF outputs from the same source file.
-I have not yet implemented this feature.
+Typst outputs PDF by default and can also generate HTML from the same source file.
+My implementation uses separate preludes for HTML and PDF output,
+but both can use the same shared components.
+The PDF file for each post is linked at the top right, next to the post date.
 
 == Architecture
 
@@ -53,13 +54,13 @@ I have not yet implemented this feature.
 
 Each post is a Typst source file along with a TOML metadata file.
 The source file is compiled with Typst's experimental HTML compiler.
-We then patch the generated HTML in Python to fix issues such as equation alignment and inject
-heading ids.
+We patch the generated HTML in Python to fix equation alignment and inject heading ids.
 #link("https://github.com/pallets/jinja")[Jinja] is then used to render individual webpages.
+PDF files are rendered separately through the standard Typst compiler.
 
 *Math Rendering*
 
-Typst outputs typeset mathematics in #link("https://w3c.github.io/mathml-core/")[MathML].
+Typst outputs typeset mathematics in #link("https://w3c.github.io/mathml-core/")[MathML] for HTML.
 The blog currently uses #link("https://github.com/mathjax/MathJax")[MathJax's]
 MathML renderer to give mathematical content a more consistent look across browsers.
 MathJax currently runs client side, but it can also be moved to the build step.
@@ -69,11 +70,13 @@ As support for MathML improves, I expect that this step will no longer be necess
 
 Typst supports syntax highlighting through the #link("https://github.com/trishume/syntect")[syntect]
 library, which supports TextMate themes.
-The current method of syntax highlighting uses unique identifiers for different token classes,
-defined in #link(
+I use unique identifiers for different token classes, defined in #link(
   "https://github.com/dszqslm/dszqslm.github.io/blob/main/posts/_shared/syntax.tmTheme"
 )[`syntax.tmTheme`].
-The Python patcher then transforms these identifiers to token classes in the HTML,
+For HTML output, the Python patcher transforms these identifiers to token classes,
 which are highlighted by CSS in #link(
   "https://github.com/dszqslm/dszqslm.github.io/blob/main/static/css/syntax.css"
 )[`syntax.css`].
+For PDF output, #link(
+  "https://github.com/dszqslm/dszqslm.github.io/blob/main/posts/_shared/prelude-pdf.typ"
+)[`prelude-pdf.typ`] replaces token classes with corresponding theme colors.

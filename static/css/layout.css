@@ -107,6 +107,9 @@
 }
 
 .post-date {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0;
   margin-inline-start: auto;
   font-size: 0.9rem;

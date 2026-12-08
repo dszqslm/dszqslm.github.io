@@ -84,8 +84,8 @@ class Post:
 
         txt = subprocess.run(
             [
-                'typst', 'compile', '--root', str(POSTS), '--features', 'html',
-                '--format', 'html', '--input', f'post=/{rel}', str(entry), '-'
+                'typst', 'compile', '--root', str(POSTS), '--features', 'html', '--format', 'html',
+                '--input', 'format=html', '--input', f'post=/{rel}', str(entry), '-'
             ],
             capture_output=True, text=True, encoding='utf-8', check=True
         ).stdout
