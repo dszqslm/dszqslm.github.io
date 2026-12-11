@@ -85,9 +85,8 @@ class Post:
         txt = subprocess.run(
             [
                 'typst', 'compile', '--root', str(POSTS), '--features', 'html', '--format', 'html',
-                '--input', 'format=html', '--input', f'post=/{rel}', str(entry), '-'
-            ],
-            capture_output=True, text=True, encoding='utf-8', check=True
+                '--input', f'post=/{rel}', str(entry), '-'
+            ], capture_output=True, text=True, encoding='utf-8', check=True
         ).stdout
 
         soup = bs4.BeautifulSoup(txt, 'html.parser')
@@ -163,6 +162,8 @@ class Post:
             blk.append(cpy)
 
         for tbl in soup.select('mtable.multiline-equation.aligned'):
+            if tbl.find_parent('math', attrs={'display': 'block'}) is not None:
+                tbl['displaystyle'] = 'true'
             rows = tbl.find_all('mtr', recursive=False)
             nc = max((len(row.find_all('mtd', recursive=False)) for row in rows), default=0)
             if nc:
