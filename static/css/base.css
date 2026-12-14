@@ -99,6 +99,14 @@ a:hover {
   }
 }
 
+.post-body li p {
+  margin-block: 0;
+}
+
+.post-body [data-enum-style="roman"] > ol > li::marker {
+  content: counter(list-item, upper-roman) ". ";
+}
+
 pre, code {
   font-family: var(--font-code);
   font-size: 0.85rem;
@@ -184,4 +192,69 @@ pre, code {
 
 pre {
   line-height: 1.4rem;
+}
+
+.post-body .math-statement {
+  margin-block: 1em;
+}
+
+.math-statement > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.math-statement > summary::-webkit-details-marker {
+  display: none;
+}
+
+.math-statement-chevron {
+  font-size: 0.75rem;
+}
+
+.math-statement[open] > summary > .math-statement-chevron {
+  transform: rotate(90deg);
+}
+
+details.math-statement[open] {
+  display: flow-root;
+}
+
+.math-statement-qed {
+  float: inline-end;
+  margin-inline-start: 0.5em;
+}
+
+.math-statement > :first-child {
+  margin-block-start: 0;
+}
+
+.math-statement > :last-child {
+  margin-block-end: 0;
+}
+
+.math-statement[data-kind="definition"] .math-statement-label {
+  color: light-dark(#98500b, #ff9e64);
+}
+
+.math-statement[data-kind="theorem"] .math-statement-label,
+.math-statement[data-kind="proposition"] .math-statement-label,
+.math-statement[data-kind="lemma"] .math-statement-label,
+.math-statement[data-kind="corollary"] .math-statement-label {
+  color: light-dark(#17479a, #9ec1f8);
+}
+
+.math-statement[data-kind="remark"] .math-statement-label {
+  color: light-dark(#6741a5, #bb9af7);
+}
+
+.math-statement[data-kind="example"] .math-statement-label {
+  color: light-dark(#306b35, #9ece6a);
+}
+
+.math-statement[data-kind="problem"] .math-statement-label {
+  color: light-dark(#a4263b, #f7768e);
 }

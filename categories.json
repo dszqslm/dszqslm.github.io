@@ -1,5 +1,8 @@
 [
     ["~", -1],
-    ["Project", 0],
-    ["Blog", 1]
+    ["Projects", 0],
+    ["Blog", 1],
+    ["Notes", 0],
+    ["Course", 3],
+    ["Matrix Theory", 4]
 ]

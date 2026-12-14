@@ -2,7 +2,7 @@ window.MathJax = {
   options: {
     enableExplorer: false, enableExplorerHelp: false, enableMenu: false,
     menuOptions: { settings: { enrich: false, speech: false, braille: false } }
-  }
+  }, output: { mathmlSpacing: true }
 };
 
 {

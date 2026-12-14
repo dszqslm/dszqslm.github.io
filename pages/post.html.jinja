@@ -22,10 +22,7 @@
       <time datetime="{{ post.meta.date.isoformat() }}">
         {{ post.meta.date.strftime('%b %d, %Y') }}
       </time>
-      <a
-        href="/s/pdf/{{ post.meta.id | urlencode }}.pdf" aria-label="PDF Version"
-        title="PDF Version"
-      >
+      <a href="/s/pdf/{{ post.meta.id | urlencode }}.pdf" aria-label="PDF Version">
         <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
       </a>
     </p>
