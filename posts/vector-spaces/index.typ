@@ -338,7 +338,7 @@
 #prb[
   Suppose that $V$ is a finite-dimensional $F$-vector space,
   and let $L$ be a list of length $dim(V)$ with each vector in $V$.
-  Show that if $V$ is linearly independent or spans $V$, $L$ is a basis for $V$.
+  Show that if $L$ is linearly independent or spans $V$, $L$ is a basis for $V$.
 ]
 
 #sol[
@@ -480,7 +480,11 @@
   Thus $B$ is linearly independent and is a basis for $U$.
 
   Since $B$ is the concatenation of the $B_i$,
-  $ dim(U) = abs(B) = sum_(i=1)^n abs(B_i) = sum_(i=1)^n dim(W_i). $
+  $
+    dim(U) & = abs(B) \
+           & = sum_(i=1)^n abs(B_i) \
+           & = sum_(i=1)^n dim(W_i).
+  $
 ]
 
 #prb[
@@ -546,5 +550,8 @@
   Thus $A$ is independent.
 
   Counting the entries in these bases gives
-  $ dim(W_1 + W_2) = abs(B) + abs(C_1) + abs(C_2) = dim(W_1) + dim(W_2) - dim(U). $
+  $
+    dim(W_1 + W_2) & = abs(B) + abs(C_1) + abs(C_2) \
+                   & = dim(W_1) + dim(W_2) - dim(U).
+  $
 ]

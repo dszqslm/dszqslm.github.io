@@ -168,6 +168,8 @@ class Post:
             nc = max((len(row.find_all('mtd', recursive=False)) for row in rows), default=0)
             if nc:
                 tbl['columnalign'] = ' '.join('right' if i % 2 == 0 else 'left' for i in range(nc))
+            if nc > 1:
+                tbl['columnspacing'] = ' '.join('0em' for _ in range(nc - 1))
 
         if soup.head:
             for x in soup.head.select('style, title, meta[charset], meta[name="viewport"]'):
