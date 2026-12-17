@@ -184,7 +184,8 @@ class Post:
                 continue
             anchor = hd.get('id')
             if not anchor:
-                slug = re.sub(r'[^\w]+', '-', title.casefold()).strip('-')
+                words = re.sub(r'[^\w\s]', '', title.casefold()).split()
+                slug = '-'.join(words)
                 anchor = f'sect-{slug}'
                 while anchor in used:
                     anchor += '_'

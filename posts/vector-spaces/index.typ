@@ -420,13 +420,13 @@
 #def(name: "Sum of Subspaces")[
   Let $V$ be a $F$-vector space and $W_1, ..., W_n subset.eq V$ subspaces.
   The sum of the subspaces $W_1, ..., W_n$ is the subspace
-  $ U = sum_(i=1)^n W_i = { sum_(i=1)^n vc(w)_i mid(|) vc(w)_i in W_i }. $
+  $ U := sum_(i=1)^n W_i = { sum_(i=1)^n vc(w)_i mid(|) vc(w)_i in W_i }. $
 ]
 
 #def(name: "Direct Sum")[
   Let $V$ be a $F$-vector space and $W_1, ..., W_n subset.eq V$ be independent subspaces.
   The direct sum of the subspaces $W_1, ..., W_n$ is the subspace
-  $ U = xor.big_(i=1)^n W_i = { sum_(i=1)^n vc(w)_i mid(|) vc(w)_i in W_i }. $
+  $ U := xor.big_(i=1)^n W_i = { sum_(i=1)^n vc(w)_i mid(|) vc(w)_i in W_i }. $
   Note that this shares the definition with the sum of subspaces,
   but requires subspaces to be independent.
   If the subspaces are not independent, their direct sum does not exist.
