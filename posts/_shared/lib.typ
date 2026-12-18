@@ -37,6 +37,7 @@
     }
   }
 }
+#let vc(x) = math.bold(math.upright(x))
 
 #let def(name: none, body) = st("Definition", name, true, body)
 #let thm(name: none, body) = st("Theorem", name, true, body)
@@ -48,3 +49,6 @@
 #let prb(name: none, body) = st("Problem", name, true, body)
 #let prf(name: none, body) = st("Proof", name, false, body)
 #let sol(name: none, body) = st("Solution", name, false, body)
+
+#let ii = $upright(i)$
+#let span = math.op("span")

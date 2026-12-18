@@ -26,8 +26,8 @@ We then check whether $s_i = s_(j')$. If not, we continue with $j'' = pi_(j'-1)$
 If the current index is ever $0$, simply compare $s_i$ with $s_0$.
 
 $
-  j  & := pi_(i-1) \
-  j' & := pi_(j-1)
+  j  & = pi_(i-1) \
+  j' & = pi_(j-1)
 $
 $
   underbrace(
@@ -89,7 +89,7 @@ We start with $z_i = min(z_(i-ell), r - i)$ in this case and $z_i = 0$ otherwise
 We then increment $z_i$ while $i + z_i < n$ and $s_(i+z_i) = s_(z_i)$.
 If $i + z_i > r$, we set $ell = i$ and $r = i + z_i$.
 
-$ k := min(z_(i-ell), r - i) $
+$ k = min(z_(i-ell), r - i) $
 $
   underbrace(s_0 dts overbrace(s_(i-ell) dts s_(i-ell+k-1), k) dts s_(r-ell-1), r - ell) dts
   underbrace(s_ell dts overbrace(s_i dts s_(i+k-1), k) dts s_(r-1), r-ell) s_r
@@ -162,8 +162,8 @@ We then increment $d_i$ while both $0 <= i - d_i <= i + d_i < n$ and $s_(i-d_i) 
 If $i + d_i > r$, we set $ell = i - d_i$ and $r = i + d_i$.
 
 $
-  j & := ell + r - i \
-  k & := min(d_j, r - i)
+  j & = ell + r - i \
+  k & = min(d_j, r - i)
 $
 $
   s_0 dts s_ell dts underbrace(s_(j-k+1) dts s_j dts s_(j+k-1), 2k - 1) dts
@@ -239,8 +239,8 @@ and we append the starting indices to $a$ while advancing $i$.
 Start the next scan at the resulting $i$, and append $n$ at the end.
 
 $
-  m := "length of Lyndon word" \
-  c := "full copies of Lyndon word"
+  m = "length of Lyndon word" \
+  c = "full copies of Lyndon word"
 $
 $
   s_0 dts underbrace(s_i dts s_(i+m-1), m) underbrace(s_(i+m) dts s_(i+2m-1), m) dts
